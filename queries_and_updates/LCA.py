@@ -80,7 +80,7 @@ class SparseTable:
 
 
 class Solution:
-    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
+    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode'):
         sparse_table = SparseTable(root)
         return sparse_table.LCA(p,q)
         
