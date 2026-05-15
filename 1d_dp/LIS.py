@@ -1,4 +1,5 @@
 from typing import List
+from bisect import bisect_left, bisect_right
 class Solution:
     def lengthOfLIS(self, nums: List[int]) -> int:
         #
@@ -9,32 +10,18 @@ class Solution:
         #
         # Classic example of resstating the DP to optimize it.
         #
-
-        def binary_search(arr, val):
-            low, high = 0, len(arr) - 1
-
-            candidate = -1
-            while low <= high:
-                mid = (low + high) // 2
-
-                if arr[mid] > val:
-                    candidate = mid
-                    low = mid + 1
-                else:
-                    high = mid - 1
-
-            return candidate
-
         N = len(nums)
-        heads = []
-        for i in range(N - 1, -1, -1):
-            idx = binary_search(heads, nums[i])
-            if idx == len(heads) - 1:
-                heads.append(nums[i])
+        tails = []
+        for i in range(N):
+            idx = bisect_left(tails, nums[i])
+            if idx == len(tails):
+                tails.append(nums[i])
             else:
-                heads[idx + 1] = nums[i]
+                # only update this pos, cannot update any future pos since if nums[i] < nums[bisect_idx]
+                # it cannot be added onto nums[bisect_idx] to update nums[bisect_idx + 1]
+                tails[idx] = nums[i]
         
-        return len(heads)
+        return len(tails)
 
 
 
