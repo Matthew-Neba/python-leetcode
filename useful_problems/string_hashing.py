@@ -9,7 +9,7 @@ class DoubleHash:
         self.B2 = 53
         self.M2 = 10**9 + 9
 
-        # prefix sums/multiplications
+        # prefix sums / prefix powers
         self.p1 = [1] * (N + 1)
         self.p2 = [1] * (N + 1)
         self.h1 = [0] * (N + 1)
